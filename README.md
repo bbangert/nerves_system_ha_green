@@ -4,9 +4,12 @@ A [Nerves](https://nerves-project.org) system for the Home Assistant Green:
 Rockchip RK3566 (4x Cortex-A55, Mali-G52, 0.8 TOPS NPU), 4 GiB RAM (the
 kernel uses the 3.75 GiB below 4 GiB, MemTotal about 3.58 GiB; see
 [Hardware](#hardware)), eMMC, Gigabit Ethernet, USB, HDMI and a microSD slot.
-It is a base system for Vagus. The kernel is Rockchip's vendor 6.1 kernel
-(`armbian/linux-rockchip` `rk-6.1-rkr7.2`); U-Boot is v2026.04 with Home
-Assistant OS's Green patches.
+It is a base system for Vagus. The kernel is Rockchip's vendor 6.12 kernel
+(`armbian/linux-rockchip` `rk-6.12-rkr1.1`); U-Boot is v2026.04 with Home
+Assistant OS's Green patches. The 6.12 kernel has been built but not yet run
+on a Green: the [Hardware](#hardware) results were measured on the vendor 6.1
+kernel (`rk-6.1-rkr7.2`), whose NPU, Mali, MPP and RGA driver versions 6.12
+carries unchanged.
 
 **Status: run on one Home Assistant Green (4 GiB RAM, 32 GB eMMC), from an SD
 card and installed to the eMMC.** The [Hardware](#hardware) table says what
@@ -340,7 +343,7 @@ OS's Green patches, unmodified ([uboot/patches/README.md](uboot/patches/README.m
 The kernel patch `linux/0001-arm64-dts-rockchip-add-ha-green.patch` adds
 `rk3566-ha-green.dts` (`GPL-2.0+ OR MIT`, Copyright Seeed Co., Ltd.), ported
 from the Green device tree in Home Assistant OS 18.4.
-`linux/0002-soc-rockchip-pm-domains-fail-power-up-without-panic.patch`
+`linux/0002-pmdomain-rockchip-fail-power-up-without-panic.patch`
 makes a power domain that fails its first power-up fail the attaching
 device's probe instead of panicking the kernel.
 The DDR and BL31 blobs are Rockchip's rkbin

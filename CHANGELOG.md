@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- Kernel moved from the vendor 6.1 line (`rk-6.1-rkr7.2`, 6.1.172) to the
+  vendor 6.12 line (`armbian/linux-rockchip` `rk-6.12-rkr1.1`, 6.12.81). The
+  NPU (`rknpu` 0.9.8), Mali (`kbase` g29p1), MPP and RGA2 (1.3.13) drivers are
+  the same versions as on 6.1, so the userspace libraries stay paired. Built
+  only; not yet run on a board.
+- The device tree no longer disables the mainline Hantro VPU node, which the
+  6.12 vendor device tree does not have. The pm-domains patch is ported to the
+  6.12 driver, whose power-up path ignored the helpers' results.
+- Kernel config: the squashfs per-CPU decompressor and the pstore no-compression
+  settings use their 6.12 symbol names (`SQUASHFS_COMPILE_DECOMP_MULTI_PERCPU`,
+  `PSTORE_COMPRESS`); the old names were silently dropped.
+- Built against nerves_system_br 1.35.5.
+
 ## 0.1.1
 
 - The kernel's default cpufreq governor is `performance` and the RK809's own
