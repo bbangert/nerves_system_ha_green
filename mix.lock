@@ -12,7 +12,6 @@
   "nerves_system_br": {:hex, :nerves_system_br, "1.35.5", "ede0efd7d85e2233afd0bd5e0b793f23abb5d66b53408dccad7895cd9da91322", [:mix], [], "hexpm", "01c609321ea4a215749953c8ab47b896cf3ae713a392711b16e5ec1af8e20510"},
   "nerves_system_linter": {:hex, :nerves_system_linter, "0.4.2", "b5e9fd8932dae7c69af1e3f3b02ffe3a2685a5adacba40a6ea44fd1e74897d21", [:mix], [], "hexpm", "bb93e8d2cccd75943c6278795b712d045741d7d756b971299b4adc933c0995d2"},
   "nerves_toolchain_aarch64_nerves_linux_gnu": {:hex, :nerves_toolchain_aarch64_nerves_linux_gnu, "15.3.1", "484322303fc2390d8a23c9611ab225201e33584e9cc6731928dada77a64ebba1", [:mix], [{:nerves, "~> 1.13 or ~> 2.0-dev", [hex: :nerves, repo: "hexpm", optional: false]}], "hexpm", "041488c45aff9dcbf01d6dc542218d7d87ef3bfcd7190b491156cff3f900dd3f"},
-  "nerves_toolchain_ctng": {:hex, :nerves_toolchain_ctng, "1.10.0", "c6b35377a0b7a93633a8673a788f1580fe1fa06083374b0e4df36da65828d2ef", [:mix], [{:nerves, "~> 1.0", [hex: :nerves, repo: "hexpm", optional: false]}], "hexpm", "e4ae1a2b84de3502ecac195765819be0ce2834eb276553163a7c03133f1760f1"},
   "nimble_parsec": {:hex, :nimble_parsec, "1.4.2", "8efba0122db06df95bfaa78f791344a89352ba04baedd3849593bfce4d0dc1c6", [:mix], [], "hexpm", "4b21398942dda052b403bbe1da991ccd03a053668d147d53fb8c4e0efe09c973"},
   "tablet": {:hex, :tablet, "0.3.3", "cf2975d34da2e26a42e0a09e3ac67e63171a3ad1a8da41be9c23ffda484eb84d", [:mix], [], "hexpm", "2701b7a6f8bca941ef036a982d7789a6aebd9e8802b2e26665391295935f4925"},
 }
