@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0
+
+- Built against nerves_system_br 1.36.1 (Buildroot 2026.11, Erlang/OTP 29.2),
+  up from 1.35.5 (Buildroot 2026.08.2, OTP 29.1.3). CI and `.tool-versions`
+  use OTP 29.2 and Elixir 1.20.5. Not built or run yet.
+- No change to the U-Boot tarball, patches, config or blobs, the kernel
+  tarball, `fwup.conf` or the partition layout. Checked without a full system
+  build: `nerves_defconfig` resolves under 2026.11 with no renamed or removed
+  symbol and the same package set, plus the new default-on
+  `BR2_PACKAGE_LIBOPENSSL_ENABLE_TLS_DEPRECATED_EC`. Buildroot's U-Boot
+  package, its host tools and the `rockchip-rkbin` package (not used here;
+  the committed blobs are) change nothing that selects different U-Boot code.
+- A U-Boot-only Buildroot build of the same sources under 2026.08.2 is
+  byte-identical to the 0.2.0 `u-boot.itb`. Under 2026.11 it differs in 45
+  bytes: Buildroot's reproducible-build timestamp (the FIT header time, the
+  build date in the version banner) and the one FIT hash that covers that
+  banner. `scripts/check-fit.sh` accepts both. Not booted.
+- Host-side changes in the U-Boot build are pyelftools 0.33, pylibfdt
+  1.7.2.post2, setuptools 84.2.1 and PyYAML 6.0.4; OpenSSL goes from 3.6.5 to
+  3.5.10 (a downgrade to the 3.5 series), including on the target.
+
 ## 0.2.0
 
 - Kernel moved from the vendor 6.1 line (`rk-6.1-rkr7.2`, 6.1.172) to the
