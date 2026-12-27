@@ -54,11 +54,11 @@ BR2_PACKAGE_LIBMNL=y
 # BR2_TARGET_ROOTFS_TAR is not set
 BR2_PACKAGE_HOST_KMOD_XZ=y
 # U-Boot proper only: the board's stock first-stage loader loads the FIT this
-# produces. HAOS 18.4 ships v2026.04 on this board; its patches apply unchanged to v2026.10.
+# produces. v2026.04 matches the U-Boot HAOS ships on this board.
 BR2_TARGET_UBOOT=y
 BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
 BR2_TARGET_UBOOT_CUSTOM_TARBALL=y
-BR2_TARGET_UBOOT_CUSTOM_TARBALL_LOCATION="https://github.com/u-boot/u-boot/archive/refs/tags/v2026.10.tar.gz"
+BR2_TARGET_UBOOT_CUSTOM_TARBALL_LOCATION="https://github.com/u-boot/u-boot/archive/refs/tags/v2026.04.tar.gz"
 BR2_TARGET_UBOOT_BOARD_DEFCONFIG="green"
 BR2_TARGET_UBOOT_PATCH="${NERVES_DEFCONFIG_DIR}/uboot/patches"
 BR2_TARGET_UBOOT_CONFIG_FRAGMENT_FILES="${NERVES_DEFCONFIG_DIR}/uboot/green.fragment"
@@ -75,10 +75,10 @@ BR2_TARGET_UBOOT_USE_BINMAN=y
 BR2_TARGET_UBOOT_FORMAT_CUSTOM=y
 BR2_TARGET_UBOOT_FORMAT_CUSTOM_NAME="u-boot.itb"
 # Committed rkbin blobs (see uboot/rkbin/README.md), not Buildroot's
-# rockchip-rkbin package, so the pair is pinned here rather than by the
-# Buildroot release. The DDR blob only lets binman complete; the
+# rockchip-rkbin package: that pins an older rkbin than the DDR/BL31 pair
+# this board was proven with. The DDR blob only lets binman complete; the
 # stock loader's own DDR init is what runs.
-BR2_TARGET_UBOOT_CUSTOM_MAKEOPTS="ROCKCHIP_TPL=${NERVES_DEFCONFIG_DIR}/uboot/rkbin/rk3566_ddr_1056MHz_v1.26.bin BL31=${NERVES_DEFCONFIG_DIR}/uboot/rkbin/rk3568_bl31_v1.46.elf"
+BR2_TARGET_UBOOT_CUSTOM_MAKEOPTS="ROCKCHIP_TPL=${NERVES_DEFCONFIG_DIR}/uboot/rkbin/rk3566_ddr_1056MHz_v1.18.bin BL31=${NERVES_DEFCONFIG_DIR}/uboot/rkbin/rk3568_bl31_v1.43.elf"
 # uboot-env.bin from uboot/uboot.env. The size must equal CONFIG_ENV_SIZE in
 # uboot/green.fragment: both CRCs cover size - 4 bytes.
 BR2_PACKAGE_HOST_UBOOT_TOOLS=y
