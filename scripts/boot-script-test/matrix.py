@@ -806,7 +806,7 @@ def check_crumbs(sc, outdir, last, ram):
         want_args = "unset"
     if want_args is not None and v.get("bootargs") != want_args:
         failures.append(f"{sc['name']}: uboot-vars.txt bootargs={v.get('bootargs')}, want {want_args}")
-    if not v.get("ver", "").startswith("U-Boot 2026.04"):
+    if not v.get("ver", "").startswith("U-Boot 2026.10"):
         failures.append(f"{sc['name']}: uboot-vars.txt ver={v.get('ver')}")
     try:
         with open(os.path.join(outdir, "uboot-fdt.dtb"), "rb") as f:

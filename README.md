@@ -5,7 +5,7 @@ Rockchip RK3566 (4x Cortex-A55, Mali-G52, 0.8 TOPS NPU), 4 GiB RAM (the
 kernel uses the 3.75 GiB below 4 GiB, MemTotal about 3.58 GiB; see
 [Hardware](#hardware)), eMMC, Gigabit Ethernet, USB, HDMI and a microSD slot.
 It is a base system for Vagus. The kernel is Rockchip's vendor 6.12 kernel
-(`armbian/linux-rockchip` `rk-6.12-rkr1.1`); U-Boot is v2026.04 with Home
+(`armbian/linux-rockchip` `rk-6.12-rkr1.1`); U-Boot is v2026.10 with Home
 Assistant OS's Green patches. The 6.12 kernel (6.12.81) has been booted on a
 Green from the eMMC and runs the NPU/MPP/RGA camera pipeline; see
 [Kernel 6.12 on hardware](#kernel-612-on-hardware) for what was and was not

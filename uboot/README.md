@@ -6,7 +6,7 @@ Boot chain:
 2. Either SPL loads our `u-boot.itb` from raw LBA 16384 of the SD card if it carries FDT magic there, else of the eMMC.
 3. Our U-Boot runs the boot script below and boots `Image.<slot>` with `booti`.
 
-U-Boot proper is v2026.04 plus Home Assistant OS's Green patches
+U-Boot proper is v2026.10 plus Home Assistant OS's Green patches
 (`patches/`, unmodified, so no C of ours), `green_defconfig` and
 `green.fragment`. The whole default environment, and so the whole boot
 logic, is `uboot.env`, compiled in through `BR2_TARGET_UBOOT_DEFAULT_ENV_FILE`
@@ -144,7 +144,7 @@ for it, which this system does not need.
 | `CONFIG_SYS_PROMPT` | `"HAOS> "` | `"=> "` | `green.fragment` does not carry HAOS's prompt; there is no console, so it is never seen. |
 | `CONFIG_GCC_VERSION` and the compiler banner | host GCC 15.2.0 | Nerves toolchain GCC 15.3.0 | Build environment only. |
 
-To reproduce, from an unpacked U-Boot v2026.04 with `patches/*.patch`
+To reproduce, from an unpacked U-Boot v2026.10 with `patches/*.patch`
 applied (`$O` outputs are separate directories):
 
 ```sh

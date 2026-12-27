@@ -4,7 +4,7 @@
 # matrix: disk choice, state load/save, A/B revert, what is written where.
 #
 # Usage:
-#   scripts/test-boot-script.sh --src <unpacked U-Boot v2026.04 tree>
+#   scripts/test-boot-script.sh --src <unpacked U-Boot v2026.10 tree>
 #   scripts/test-boot-script.sh --cache <dir>   # fetch + patch into <dir>
 # Options:
 #   --env <file>    boot script to test (default uboot/uboot.env)
@@ -18,7 +18,7 @@
 # python3 setuptools so U-Boot builds its own. xxd is emulated if missing.
 set -euo pipefail
 
-UBOOT_VERSION=2026.04
+UBOOT_VERSION=2026.10
 UBOOT_URL="https://github.com/u-boot/u-boot/archive/refs/tags/v${UBOOT_VERSION}.tar.gz"
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

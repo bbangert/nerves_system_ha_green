@@ -1,9 +1,10 @@
 # U-Boot patches
 
 Home Assistant OS's patches for the Green, unmodified, applied in file-name
-order on top of U-Boot v2026.04. They are what HAOS 18.4 builds its Green
-U-Boot from, so this U-Boot differs from the stock one only in the config
-fragment and the environment, never in C.
+order on top of U-Boot v2026.10. They are what HAOS 18.4 builds its Green
+U-Boot from (on v2026.04), so against that U-Boot ours differs in the
+v2026.04 to v2026.10 upstream changes, the config fragment and the
+environment, never in carried C.
 
 - Source: https://github.com/home-assistant/operating-system, tag `18.4`,
   commit `4a7dab478abc8f959c0fc2c24876d08282a3c060`
